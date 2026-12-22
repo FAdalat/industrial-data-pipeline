@@ -1,0 +1,3 @@
+GitHub connection test
+Account: FAdalat
+Purpose: Verify future commit attribution.
