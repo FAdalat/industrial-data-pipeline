@@ -24,7 +24,7 @@ check_PWF = (~df["PWF"].isin([0, 1])).sum()
 check_OSF = (~df["OSF"].isin([0, 1])).sum()
 check_RNF = (~df["RNF"].isin([0, 1])).sum()
 
-
+# Check for outliers using the IQR method
 q1_air = df["Air temperature [K]"].quantile(0.25)
 q3_air = df["Air temperature [K]"].quantile(0.75)
 IQR_air = q3_air - q1_air
@@ -59,6 +59,13 @@ IQR_tool_wear = q3_tool_wear - q1_tool_wear
 Lower_bound_tool_wear = q1_tool_wear - 1.5 * IQR_tool_wear
 Upper_bound_tool_wear = q3_tool_wear + 1.5 * IQR_tool_wear
 check_tool_wear_outliers = ((df["Tool wear [min]"] < Lower_bound_tool_wear) | (df["Tool wear [min]"] > Upper_bound_tool_wear)).sum()
+
+
+max_speed = df["Rotational speed [rpm]"].max()
+min_speed = df["Rotational speed [rpm]"].min()
+outlier_speed = df[(df["Rotational speed [rpm]"] < Lower_bound_rotational) | (df["Rotational speed [rpm]"] > Upper_bound_rotational)]
+
+
 
 print("Missing values:")
 print(missing_values)
@@ -125,3 +132,10 @@ print(check_torque_outliers)
 
 print("\nCheck for tool wear outliers:")
 print(check_tool_wear_outliers)
+
+print("\nOutlier rotational speed values:")
+print(outlier_speed)
+print("\nMaximum rotational speed value:")
+print(max_speed)
+print("\nMinimum rotational speed value:")
+print(min_speed)
