@@ -139,3 +139,8 @@ print("\nMaximum rotational speed value:")
 print(max_speed)
 print("\nMinimum rotational speed value:")
 print(min_speed)
+
+print("\nValue counts of 'Machine failure' in outlier rotational speed values:")
+print(outlier_speed["Machine failure"].value_counts())
+print("\nFailure rate among outliers:")
+print(outlier_speed["Machine failure"].mean() * 100)
