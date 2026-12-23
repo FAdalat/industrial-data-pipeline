@@ -65,6 +65,26 @@ max_speed = df["Rotational speed [rpm]"].max()
 min_speed = df["Rotational speed [rpm]"].min()
 outlier_speed = df[(df["Rotational speed [rpm]"] < Lower_bound_rotational) | (df["Rotational speed [rpm]"] > Upper_bound_rotational)]
 
+max_torque = df["Torque [Nm]"].max()
+min_torque = df["Torque [Nm]"].min()
+outlier_torque = df[(df["Torque [Nm]"] < Lower_bound_torque) | (df["Torque [Nm]"] > Upper_bound_torque)]
+
+
+speed_mask = (
+    (df["Rotational speed [rpm]"] < Lower_bound_rotational) |
+    (df["Rotational speed [rpm]"] > Upper_bound_rotational)
+)
+
+torque_mask = (
+    (df["Torque [Nm]"] < Lower_bound_torque) |
+    (df["Torque [Nm]"] > Upper_bound_torque)
+)
+
+speed_outliers = df[speed_mask]
+torque_outliers = df[torque_mask]
+
+
+combined_outliers = speed_mask | torque_mask
 
 
 print("Missing values:")
@@ -144,3 +164,24 @@ print("\nValue counts of 'Machine failure' in outlier rotational speed values:")
 print(outlier_speed["Machine failure"].value_counts())
 print("\nFailure rate among outliers:")
 print(outlier_speed["Machine failure"].mean() * 100)
+
+
+print("\nOutlier torque values:")
+print(outlier_torque)
+print("\nMaximum torque value:")
+print(max_torque)
+print("\nMinimum torque value:")
+print(min_torque)
+
+print("\nValue counts of 'Machine failure' in outlier torque values:")
+print(outlier_torque["Machine failure"].value_counts())
+print("\nFailure rate among outliers:")
+print(outlier_torque["Machine failure"].mean() * 100)
+
+print("Unique outlier records:", combined_outliers.sum())
+
+print("Records that are outliers in both columns:",
+      (speed_mask & torque_mask).sum())
+
+print("Machine failures among combined outliers:",
+      df.loc[combined_outliers, "Machine failure"].sum())
